@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+{% set no_poster = url_for('static', filename='images/no-poster.png') %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommendations</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2>MovieFinder</h2>
+
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('movies') }}">Movies</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Homepage Section -->
+    <section class="home">
+        <div class="home-content">
+            <h1>Find Your Next Favorite Movie!</h1>
+
+            <p>
+                Discover movies based on your interests
+                and find something new to watch.
+            </p>
+
+            <!-- Search Bar -->
+            <form action="{{ url_for('movies') }}" method="GET">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search for a movie..."
+                >
+
+                <button type="submit">Search</button>
+            </form>
+
+            <a href="{{ url_for('movies') }}" class="browse-btn">
+                Browse Movies
+            </a>
+        </div>
+    </section>
+
+    <!-- Popular Movies Section -->
+    <section class="movie-section">
+        <h2>Popular Movies</h2>
+        <p>Movies with the highest number of views.</p>
+
+        <div class="movie-container">
+
+            {% for movie in popular_movies %}
+            <div class="movie-card">
+
+<a href="{{ url_for('details', movie_id=movie.id) }}">
+                                <img
+                    src="{{ movie.poster_url or url_for('static', filename='images/no-poster.png') }}"
+                    alt="{{ movie.title }}"
+                    loading="lazy"
+                    onerror="this.onerror=null; this.src='{{ no_poster }}';"
+                >
+                </a>
+
+                <h3>{{ movie.title }}</h3>
+
+                <p>Popularity: {{ movie.popularity | round(1) }}</p>
+
+                <a href="{{ url_for('details', movie_id=movie.id) }}">
+                    View Details
+                </a>
+
+            </div>
+            {% else %}
+            <p>No popular movies available yet.</p>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- Top Rated Movies Section -->
+    <section class="movie-section">
+        <h2>Top-Rated Movies</h2>
+        <p>Movies with the highest ratings.</p>
+
+        <div class="movie-container">
+
+            {% for movie in top_rated_movies %}
+            <div class="movie-card">
+
+            <a href="{{ url_for('details', movie_id=movie.id) }}">
+<img
+                src="{{ movie.poster_url or url_for('static', filename='images/no-poster.png') }}"
+                alt="{{ movie.title }}"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='{{ no_poster }}';"
+            >
+</a>
+
+            <h3>{{ movie.title }}</h3>
+
+            <p>Rating: {{ movie.vote_average }}/10</p>
+
+            <a href="{{ url_for('details', movie_id=movie.id) }}">
+                View Details
+            </a>
+
+        </div>
+        {% else %}
+        <p>No top-rated movies available yet.</p>
+        {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MovieFinder. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

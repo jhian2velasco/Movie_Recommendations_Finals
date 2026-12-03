@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies | MovieFinder</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2>MovieFinder</h2>
+
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('movies') }}">Movies</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Movies Section -->
+    <section class="movies-section">
+
+        <h1>Explore Movies</h1>
+        <p>Discover movies and find your next favorite.</p>
+
+        <!-- Search Bar -->
+        <form action="{{ url_for('movies') }}" method="GET" class="search-form">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search movies..."
+                value="{{ request.args.get('search', '') }}"
+            >
+
+            <button type="submit">Search</button>
+        </form>
+
+        <!-- Movie List -->
+        <div class="movie-container">
+
+            {% for movie in movies %}
+            <div class="movie-card">
+
+                <!-- Movie Poster -->
+                {% set no_poster = url_for('static', filename='images/no-poster.png') %}
+
+<a href="{{ url_for('details', movie_id=movie['id']) }}">
+                                <img
+                    src="{{ movie.poster_url or no_poster }}"
+                    alt="{{ movie.title }} poster"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="this.onerror=null; this.src='{{ no_poster }}';"
+                >
+                </a>
+                <!-- Movie Information -->
+                <div class="movie-info">
+
+                    <h3>{{ movie['title'] }}</h3>
+
+                    <p>Genre: {{ movie['genre'] }}</p>
+
+                    <p>Rating: {{ movie['vote_average'] }}/10</p>
+
+                    <p>Release Date: {{ movie['release_date'] }}</p>
+
+                    <a href="{{ url_for('details', movie_id=movie['id']) }}">
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+                <p>No movies found.</p>
+            {% endfor %}
+
+        </div>
+
+        <!-- Page Navigation -->
+        <div class="pagination">
+
+            {% if page > 1 %}
+                <a href="{{ url_for('movies', page=page - 1, search=search) }}">&laquo; Previous</a>
+            {% endif %}
+
+            <span>Page {{ page }} of {{ total_pages }}</span>
+
+            {% if page < total_pages %}
+                <a href="{{ url_for('movies', page=page + 1, search=search) }}">Next &raquo;</a>
+            {% endif %}
+
+        </div>
+
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MovieFinder. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+/* Body_Plot styles are namespaced to avoid affecting the original website. */
+/* Layout Wrapper */
+.body-plot-section .bp-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Top Header */
+.body-plot-section .bp-top-bar {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 2rem 0;
+  border-bottom: 3px solid #2563eb;
+}
+
+.body-plot-section .bp-top-bar h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.body-plot-section .bp-top-bar .bp-subtitle {
+  margin-top: 0.35rem;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.body-plot-section code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.9em; background-color: rgba(15, 23, 42, 0.08); padding: 0.15rem 0.35rem; border-radius: 4px; }
+/* Main Content */
+.body-plot-section .bp-content {
+  flex: 1;
+  padding: 2rem 0 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Dataset Metrics Row */
+.body-plot-section .bp-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.body-plot-section .bp-metric-box {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.body-plot-section .bp-metric-box .bp-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.body-plot-section .bp-metric-box .bp-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Section Panels */
+.body-plot-section .bp-panel {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.body-plot-section .bp-panel-header {
+  margin-bottom: 1.15rem;
+}
+
+.body-plot-section .bp-panel-header h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: #0f172a;
+}
+
+.body-plot-section .bp-panel-header p {
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+/* Scatter Plot Container */
+.body-plot-section .bp-chart-area,
+.body-plot-section #bp-scatterPlotContainer {
+  width: 100%;
+  min-height: 520px;
+  height: 520px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  overflow: hidden;
+}
+
+.body-plot-section .bp-empty-msg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 0.95rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Notable Movies Table */
+.body-plot-section .bp-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.body-plot-section .bp-data-table th,
+.body-plot-section .bp-data-table td {
+  text-align: left;
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.body-plot-section .bp-data-table thead th {
+  background-color: #f8fafc;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.body-plot-section .bp-data-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.body-plot-section .bp-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Footer */
+.body-plot-section .bp-bottom-bar {
+  background-color: #e2e8f0;
+  color: #334155;
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  border-top: 1px solid #cbd5e1;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 640px) {
+  .body-plot-section .bp-top-bar h2 {
+    font-size: 1.4rem;
+  }
+
+  .body-plot-section .bp-panel {
+    padding: 1.1rem;
+  }
+
+  .body-plot-section .bp-chart-area,
+  .body-plot-section #bp-scatterPlotContainer {
+    height: 400px;
+    min-height: 400px;
+  }
+
+  .body-plot-section .bp-data-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

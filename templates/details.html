@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<head>
+    <title>
+        Movie Recommendations
+    </title>
+</head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details | MovieFinder</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/body_plot.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2>MovieFinder</h2>
+
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('movies') }}">Movies</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Movie Details Section -->
+    <section class="details-section">
+        <div class="details-container">
+
+            <div class="details-poster">
+                <img
+                    src="{{ movie.poster_url or url_for('static', filename='images/no-poster.png') }}"
+                    alt="{{ movie.title }} poster"
+                >
+            </div>
+
+            <div class="details-info">
+                <h1>{{ movie.title }}</h1>
+                <p><strong>Genre:</strong> {{ movie.genre }}</p>
+                <p><strong>Release Year:</strong> {{ movie.year }}</p>
+                <p><strong>Rating:</strong> {{ movie.vote_average }}/10 ({{ movie.vote_count | int }} votes)</p>
+
+                <h3>About This Movie</h3>
+                <p>{{ movie.overview }}</p>
+
+                <a href="{{ url_for('movies') }}" class="back-btn">Back to Movies</a>
+            </div>
+        </div>
+
+
+        <!-- Body_Plot charts integrated into the existing movie details page -->
+        <section class="body-plot-section">
+            <header class="bp-top-bar">
+                <div class="bp-wrapper">
+                    <h2>Movie Ratings and Popularity Analysis</h2>
+                    <p class="bp-subtitle">Dataset-wide analysis of movies using average ratings and popularity scores.</p>
+                </div>
+            </header>
+
+            <main class="bp-wrapper bp-content">
+                <section class="bp-metrics-row" aria-label="Dataset Summary">
+                    <div class="bp-metric-box">
+                        <span class="bp-label">Total Movies</span>
+                        <span id="statMoviesCount" class="bp-value">Loading...</span>
+                    </div>
+                    <div class="bp-metric-box">
+                        <span class="bp-label">X-Axis</span>
+                        <span class="bp-value">Average Rating</span>
+                    </div>
+                    <div class="bp-metric-box">
+                        <span class="bp-label">Y-Axis</span>
+                        <span class="bp-value">Popularity Score</span>
+                    </div>
+                </section>
+
+                <section class="bp-panel" aria-label="Scatter Plot">
+                    <div class="bp-panel-header">
+                        <h2>Average Rating vs. Popularity Score</h2>
+                        <p>Hover over each point to inspect the movie title, rating, and popularity score.</p>
+                    </div>
+                    <div id="bp-scatterPlotContainer" class="bp-chart-area">
+                        <p class="bp-empty-msg">Loading scatter plot...</p>
+                    </div>
+                </section>
+
+                <section class="bp-panel" aria-label="Top 20 Highest Rated Movies">
+                    <div class="bp-panel-header">
+                        <h2>Top 20 Highest Rated Movies</h2>
+                        <p>Movies ranked by average rating, with popularity score on hover.</p>
+                    </div>
+                    <div id="bp-topRatedBarContainer" class="bp-chart-area">
+                        <p class="bp-empty-msg">Loading top rated movies chart...</p>
+                    </div>
+                </section>
+
+                <section class="bp-panel" aria-label="Top 20 Most Popular Movies">
+                    <div class="bp-panel-header">
+                        <h2>Top 20 Most Popular Movies</h2>
+                        <p>Movies ranked by popularity score, with average rating on hover.</p>
+                    </div>
+                    <div id="bp-topPopularBarContainer" class="bp-chart-area">
+                        <p class="bp-empty-msg">Loading top popular movies chart...</p>
+                    </div>
+                </section>
+
+                <section class="bp-panel" aria-label="Notable Movies">
+                    <div class="bp-panel-header">
+                        <h2>Notable Movies in the Dataset</h2>
+                        <p>Examples of movies that stand out across the visualizations.</p>
+                    </div>
+                    <table class="bp-data-table">
+                        <thead>
+                            <tr><th>Category</th><th>Example Titles</th><th>Observation</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Highest Popularity</td>
+                                <td><em>Minions</em>, <em>Wonder Woman</em>, <em>Beauty and the Beast</em></td>
+                                <td>Among the highest popularity scores in the dataset</td>
+                            </tr>
+                            <tr>
+                                <td>High Rating &amp; High Popularity</td>
+                                <td><em>The Shawshank Redemption</em>, <em>The Godfather</em>, <em>Pulp Fiction</em>, <em>The Dark Knight</em></td>
+                                <td>Rating ≥ 8.0 and Popularity ≥ 20</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </main>
+        </section>
+
+        <h2>Similar Movies</h2>
+        <div class="movie-container">
+            {% for rec in recommendations %}
+            <div class="movie-card">
+                <a href="{{ url_for('details', movie_id=rec.id) }}">
+                    <img
+                        src="{{ rec.poster_url or url_for('static', filename='images/no-poster.png') }}"
+                        alt="{{ rec.title }}"
+                        loading="lazy"
+                    >
+                </a>
+                <h3>{{ rec.title }}</h3>
+                <a href="{{ url_for('details', movie_id=rec.id) }}">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MovieFinder. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/embedded_movies.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/body_plot.js') }}"></script>
+
+</body>
+</html>

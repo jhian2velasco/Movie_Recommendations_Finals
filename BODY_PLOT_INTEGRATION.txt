@@ -1,0 +1,33 @@
+BODY_PLOT INTEGRATION NOTES
+
+What changed:
+- The Body_Plot charts are displayed inside the existing MovieFinder movie details page.
+- Clicking a movie poster on the Home page or Movies page opens that movie's existing details page.
+- Existing movie information and Similar Movies recommendations remain in place.
+- Included visualizations: rating vs. popularity scatter plot, top 20 highest-rated movies, top 20 most-popular movies, and notable-movies table.
+
+New files:
+- static/css/body_plot.css
+- static/js/embedded_movies.js
+- static/js/body_plot.js
+- requirements-additions.txt
+
+Existing files with small additive edits:
+- templates/details.html: embeds charts below the selected movie's information.
+- templates/index.html: makes movie posters clickable.
+- templates/movies.html: makes movie posters clickable.
+
+Not changed:
+- app.py and its routes/data/recommendation logic
+- dataset/movies_metadata.csv
+- static/css/style.css
+- static/js/script.js
+- requirements.txt (preserved byte-for-byte)
+- other original project files
+
+Dependencies:
+The existing app.py already imports pandas and scikit-learn. They were not listed in the original requirements.txt, so they are listed separately in requirements-additions.txt to preserve the original requirements file.
+Install them in your virtual environment with:
+    pip install -r requirements-additions.txt
+
+The charts use Plotly from its CDN, so an internet connection is needed for the charts to render.
